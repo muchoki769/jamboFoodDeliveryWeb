@@ -1,9 +1,7 @@
 // lib/api.ts
 import axios from 'axios';
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  process.env.API_BASE_URL ||
+const API_BASE_URL =process.env.NEXT_PUBLIC_API_BASE_URL || process.env.API_BASE_URL ||
   'http://localhost:5000';
 
 // Create axios instance with production config
@@ -137,6 +135,7 @@ export const analyticsAPI = {
 export interface ContactRequest {
   name: string;
   email: string;
+  phone?: string;
   subject: string;
   message: string;
 }

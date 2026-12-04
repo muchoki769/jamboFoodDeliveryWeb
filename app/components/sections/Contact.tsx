@@ -316,6 +316,7 @@ export default function Contact() {
   const [role, setRole] = useState('restaurant')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
   const [message, setMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
@@ -333,12 +334,14 @@ export default function Contact() {
       await supportAPI.contact({
         name,
         email,
+        phone,
         subject: `Contact form — ${roleLabel}`,
         message,
       })
       setSubmitSuccess(true)
       setName('')
       setEmail('')
+      setPhone('')
       setMessage('')
     } catch (error) {
       const backendMessage = axios.isAxiosError<{ message?: string }>(error)
@@ -422,6 +425,18 @@ export default function Contact() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Your email"
+              className="rounded-lg border px-4 py-3 text-[14px] outline-none"
+              style={{ borderColor: COLORS.border, color: COLORS.ink }}
+              disabled={isSubmitting}
+            />
+            <input
+              type="tel"
+              aria-label="Phone number (optional)"
+              autoComplete="tel"
+              maxLength={32}
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="Phone number (optional)"
               className="rounded-lg border px-4 py-3 text-[14px] outline-none"
               style={{ borderColor: COLORS.border, color: COLORS.ink }}
               disabled={isSubmitting}
