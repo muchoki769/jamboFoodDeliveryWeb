@@ -347,7 +347,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Bike, Menu, X } from 'lucide-react'
+import { ChefHat, Menu, X } from 'lucide-react'
 
 // Design tokens — move these into tailwind.config.js as theme.extend.colors
 // once the rest of the site settles, so classes read bg-primary instead of
@@ -405,13 +405,19 @@ export default function Navbar() {
           style={{ color: COLORS.ink, fontFamily: 'var(--font-heading, sans-serif)' }}
         >
           <span
-            className="flex h-8 w-8 items-center justify-center rounded-full"
+            className="relative flex h-9 w-9 items-center justify-center rounded-xl shadow-sm"
             style={{ backgroundColor: COLORS.primary }}
+            aria-hidden="true"
           >
-            <Bike size={18} color={COLORS.surface} strokeWidth={2.25} />
+            <ChefHat size={19} color={COLORS.surface} strokeWidth={2} />
+            <span
+              className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2"
+              style={{ backgroundColor: COLORS.accent, borderColor: COLORS.surface }}
+            />
           </span>
-          <span className="text-lg">
-            Jambo <span className="font-normal text-[#78766E]">Food Delivery</span>
+          <span className="text-lg font-semibold">
+            Jambo <span>Food</span>{' '}
+            <span className="font-normal text-[#78766E]">Delivery</span>
           </span>
         </Link>
 

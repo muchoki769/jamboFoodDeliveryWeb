@@ -219,13 +219,13 @@ export default function PaymentMethod() {
               <h3 className="mb-4 text-2xl font-bold">Secure checkout</h3>
               <p className="mb-6 text-white/80">
                 Every order on Jambo Food is paid for instantly through Safaricom&apos;s
-                M-Pesa Daraja API And Card— the payment methods our customers already
+                M-Pesa  And Card— the payment methods our customers already
                 trust and use every day.
               </p>
               <div className="flex flex-wrap gap-4">
                 <div className="rounded-lg px-4 py-2" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
                   <div className="text-sm text-white/70">Payment method</div>
-                  <div className="font-semibold">M-Pesa via Daraja API & Card</div>
+                  <div className="font-semibold">M-Pesa & Card</div>
                 </div>
                 <div className="rounded-lg px-4 py-2" style={{ backgroundColor: COLORS.accent }}>
                   <div className="text-sm text-white/85">Checkout</div>

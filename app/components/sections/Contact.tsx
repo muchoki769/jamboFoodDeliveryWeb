@@ -293,7 +293,9 @@
 
 import { FormEvent, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail } from 'lucide-react'
+import { ArrowRight, CheckCircle2, LoaderCircle } from 'lucide-react'
+import axios from 'axios'
+import { supportAPI } from '../../lib/api'
 
 const COLORS = {
   surface: '#FFFFFF',
@@ -303,10 +305,6 @@ const COLORS = {
   muted: '#78766E',
   border: '#E6E4DC',
 }
-
-// Pulled from your project setup — swap for a dedicated partners@ address
-// if you'd rather not put this one on the public site.
-const CONTACT_EMAIL = 'ndungudavidmuchoki@gmail.com'
 
 const ROLES = [
   { value: 'restaurant', label: 'Restaurant owner' },
@@ -319,17 +317,37 @@ export default function Contact() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [submitSuccess, setSubmitSuccess] = useState(false)
 
-  // No backend endpoint yet, so this opens the visitor's mail app with the
-  // message pre-filled — zero-setup, but every submission requires them to
-  // hit send themselves. Once you're ready, swap this for a POST to an
-  // Express route on your existing backend that sends the email server-side.
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    const roleLabel = ROLES.find((r) => r.value === role)?.label ?? role
-    const subject = encodeURIComponent(`Jambo partner inquiry — ${roleLabel}`)
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`
+    setIsSubmitting(true)
+    setSubmitError('')
+    setSubmitSuccess(false)
+
+    const roleLabel = ROLES.find((item) => item.value === role)?.label ?? role
+
+    try {
+      await supportAPI.contact({
+        name,
+        email,
+        subject: `Contact form — ${roleLabel}`,
+        message,
+      })
+      setSubmitSuccess(true)
+      setName('')
+      setEmail('')
+      setMessage('')
+    } catch (error) {
+      const backendMessage = axios.isAxiosError<{ message?: string }>(error)
+        ? error.response?.data?.message
+        : undefined
+      setSubmitError(backendMessage || 'Your message could not be sent. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -350,17 +368,9 @@ export default function Contact() {
               Want to partner with us?
             </h2>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed" style={{ color: COLORS.muted }}>
-              If you run a restaurant or want to ride for Jambo, we&apos;d
-              love to hear from you. Send a message, or email us directly.
+              Have a question, run a restaurant, or want to ride for Jambo?
+              Send our team a message and we&apos;ll be in touch.
             </p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-6 inline-flex items-center gap-2 text-[14px] font-medium"
-              style={{ color: COLORS.primary }}
-            >
-              <Mail size={16} />
-              {CONTACT_EMAIL}
-            </a>
           </div>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
@@ -370,6 +380,7 @@ export default function Contact() {
                   key={r.value}
                   type="button"
                   onClick={() => setRole(r.value)}
+                  aria-pressed={role === r.value}
                   className="rounded-full border px-4 py-2 text-[13px] transition-colors"
                   style={{
                     borderColor: role === r.value ? COLORS.primary : COLORS.border,
@@ -382,25 +393,42 @@ export default function Contact() {
               ))}
             </div>
 
+            {submitSuccess && (
+              <p role="status" className="flex items-center gap-2 rounded-lg bg-green-50 p-3 text-[14px] text-green-800">
+                <CheckCircle2 size={18} />
+                Message sent. Our team will be in touch soon.
+              </p>
+            )}
+            {submitError && (
+              <p role="alert" className="rounded-lg bg-red-50 p-3 text-[14px] text-red-800">
+                {submitError}
+              </p>
+            )}
+
             <input
               required
+              aria-label="Your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your name"
               className="rounded-lg border px-4 py-3 text-[14px] outline-none"
               style={{ borderColor: COLORS.border, color: COLORS.ink }}
+              disabled={isSubmitting}
             />
             <input
               required
               type="email"
+              aria-label="Your email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Your email"
               className="rounded-lg border px-4 py-3 text-[14px] outline-none"
               style={{ borderColor: COLORS.border, color: COLORS.ink }}
+              disabled={isSubmitting}
             />
             <textarea
               required
+              aria-label="Your message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={
@@ -413,13 +441,25 @@ export default function Contact() {
               rows={4}
               className="resize-none rounded-lg border px-4 py-3 text-[14px] outline-none"
               style={{ borderColor: COLORS.border, color: COLORS.ink }}
+              disabled={isSubmitting}
             />
             <button
               type="submit"
               className="rounded-full px-6 py-3 text-[14px] font-medium text-white"
               style={{ backgroundColor: COLORS.primary }}
+              disabled={isSubmitting}
             >
-              Send message
+              {isSubmitting ? (
+                <span className="inline-flex items-center gap-2">
+                  <LoaderCircle size={16} className="animate-spin" />
+                  Sending...
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-2">
+                  Send message
+                  <ArrowRight size={16} />
+                </span>
+              )}
             </button>
           </form>
         </motion.div>

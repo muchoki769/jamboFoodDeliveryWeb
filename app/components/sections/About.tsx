@@ -112,8 +112,8 @@ const COLORS = {
 const PILLARS = [
   {
     icon: MapPin,
-    title: 'Local-first',
-    text: 'We partner with neighbourhood restaurants and kitchens, not just big chains.',
+    title: 'Good food brings us together',
+    text: 'Discover delicious meals from restaurants you’ll love, while we help our restaurant partners reach more diners and grow.',
   },
   {
     icon: Radar,
@@ -128,9 +128,9 @@ const PILLARS = [
 ]
 
 const STATS = [
-  { value: 'Be Our First', label: 'restaurants on the platform' },
-  { value: 'Be Our First', label: 'orders delivered' },
-  { value: '4', label: 'counties and growing' },
+  { value: 'Grow with Jambo Food Delivery', label: 'Restaurants reach more diners' },
+  { value: 'Find your new favourite', label: 'great food, made easy' },
+  { value: 'Made for Kenya', label: 'Bringing great food closer to home' },
 ]
 
 // This section is intentionally still — the Hero already carries the page's
@@ -149,9 +149,9 @@ export default function About() {
           </h2>
           <p className="mt-5 text-[16px] leading-relaxed" style={{ color: COLORS.muted }}>
             We started Jambo Food Delivery because getting a good meal
-            shouldn&apos;t mean long queues, cash hassles, or guessing when
+            shouldn&apos;t mean long queues, or guessing when
             it&apos;ll arrive. We work directly with restaurants across the
-            city and built checkout around M-Pesa & Card.
+            Kenya and built checkout around M-Pesa & Card.
           </p>
         </div>
 

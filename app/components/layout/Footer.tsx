@@ -132,7 +132,9 @@
 //   )
 // }
 import Link from 'next/link'
-import { Bike, Facebook, Instagram, Linkedin, ShieldCheck, Twitter } from 'lucide-react'
+import { ChefHat, Facebook, Instagram, Linkedin, ShieldCheck, Twitter } from 'lucide-react'
+
+const APP_URL = 'https://play.google.com/store/apps/details?id=com.jambofooddelivery'
 
 const COLORS = {
   surface: '#F6F7F3',
@@ -149,23 +151,23 @@ const COLUMNS = [
     links: [
       { label: 'About us', href: '#about' },
       { label: 'Contact us', href: '#contact' },
-      { label: 'Partner with us', href: '/partner' },
+      { label: 'Partner with us', href: 'https://admin.jambofooddelivery.com/auth/register', external: true },
     ],
   },
   {
     heading: 'Product',
     links: [
       { label: 'How it works', href: '#how-it-works' },
-      { label: 'Restaurants near you', href: '#restaurants' },
-      { label: 'Download the app', href: '#download' },
-      { label: 'Track an order', href: '/track' },
+      { label: 'Restaurants near you', href: APP_URL, external: true },
+      { label: 'Download the app', href: APP_URL, external: true },
+      { label: 'Track an order', href: APP_URL, external: true },
     ],
   },
   {
     heading: 'Support',
     links: [
       { label: 'Help centre', href: '/help' },
-      { label: 'Safety & security', href: '#security' },
+      { label: 'Safety & security', href: '/safety' },
       { label: 'Terms of service', href: 'https://admin.jambofooddelivery.com/terms' },
       { label: 'Privacy policy', href: 'https://admin.jambofooddelivery.com/privacy' },
     ],
@@ -173,9 +175,9 @@ const COLUMNS = [
 ]
 
 const SOCIALS = [
-  { icon: Facebook, href: 'https://facebook.com', label: 'Facebook' },
-  { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },
-  { icon: Twitter, href: 'https://twitter.com', label: 'X (Twitter)' },
+  // { icon: Facebook, href: 'https://facebook.com', label: 'Facebook' },
+  { icon: Instagram, href: 'https://www.instagram.com/jambofooddelivery?evlk=MW9uaGVna2NjMXM4bg%3D%3D&utm_source=qr', label: 'Instagram' },
+  // { icon: Twitter, href: 'https://twitter.com', label: 'X (Twitter)' },
   { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },
 ]
 
@@ -186,12 +188,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           {/* Brand column */}
           <div>
-            <Link href="#home" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2">
               <span
-                className="flex h-8 w-8 items-center justify-center rounded-full"
+                className="flex h-8 w-8 items-center justify-center rounded-xl"
                 style={{ backgroundColor: COLORS.primary }}
               >
-                <Bike size={18} color={COLORS.surface} strokeWidth={2.25} />
+                <ChefHat size={18} color={COLORS.surface} strokeWidth={2} />
               </span>
               <span className="text-lg font-semibold" style={{ color: COLORS.ink }}>
                 Jambo <span className="font-normal" style={{ color: COLORS.muted }}>Food Delivery</span>
@@ -226,13 +228,25 @@ export default function Footer() {
               <ul className="mt-4 flex flex-col gap-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a
-                      href={link.href}
-                      className="text-[14px] transition-colors hover:opacity-100"
-                      style={{ color: COLORS.muted }}
-                    >
-                      {link.label}
-                    </a>
+                    {link.href.startsWith('/') || link.href.startsWith('#') ? (
+                      <Link
+                        href={link.href.startsWith('#') ? `/${link.href}` : link.href}
+                        className="text-[14px] transition-colors hover:underline"
+                        style={{ color: COLORS.muted }}
+                      >
+                        {link.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={link.href}
+                        target={link.external ? '_blank' : undefined}
+                        rel={link.external ? 'noreferrer' : undefined}
+                        className="text-[14px] transition-colors hover:underline"
+                        style={{ color: COLORS.muted }}
+                      >
+                        {link.label}
+                      </a>
+                    )}
                   </li>
                 ))}
               </ul>
